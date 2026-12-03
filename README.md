@@ -8,11 +8,11 @@ each one benchmarked and checked for correctness.
 Files
 -----
 - `benchmark.py` - times naive vs. native vs. `torch.compile` RMSNorm
-- `triton_softmax_tutorial.py` - official Triton tutorial (warm-up exercise)
-- `triton_rmsnorm.py` - RMSNorm written from scratch in Triton
-- `rmsnorm_cuda_kernel.cu` / `rmsnorm_cuda_bench.py` - fused CUDA kernel
-- `rmsnorm_cuda_naive_kernel.cu` / `rmsnorm_cuda_naive_bench.py` - unfused 3-kernel CUDA baseline, for comparison
-- `ncu_output.txt` / `ncu_naive_output.txt` - Nsight Compute profiler output
+- `triton/softmax_tutorial.py` - official Triton tutorial (warm-up exercise)
+- `triton/rmsnorm.py` - RMSNorm written from scratch in Triton
+- `cuda/rmsnorm_fused.cu` + `rmsnorm_fused_bench.py` + `rmsnorm_fused_profile.py` - fused CUDA kernel
+- `cuda/rmsnorm_naive.cu` + `rmsnorm_naive_bench.py` + `rmsnorm_naive_profile.py` - unfused 3-kernel CUDA baseline, for comparison
+- `cuda/ncu_fused_output.txt` / `ncu_naive_output.txt` - Nsight Compute profiler output
 
 Result
 ------

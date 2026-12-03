@@ -3,12 +3,14 @@ Single-shot call to the naive 3-kernel CUDA RMSNorm baseline, meant to be
 run under Nsight Compute (ncu) for a direct before/after comparison
 against the fused kernel's profile.
 """
+import os
+
 import torch
 from torch.utils.cpp_extension import load
 
 ext = load(
     name="rmsnorm_cuda_naive_ext",
-    sources=["rmsnorm_cuda_naive_kernel.cu"],
+    sources=[os.path.join(os.path.dirname(__file__), "rmsnorm_naive.cu")],
     extra_cuda_cflags=["-O3", "-Xcompiler", "/Zc:preprocessor"],
     verbose=False,
 )

@@ -1,2 +1,4 @@
 .venv/
 __pycache__/
+ex.py
+elevated_profile.ps1

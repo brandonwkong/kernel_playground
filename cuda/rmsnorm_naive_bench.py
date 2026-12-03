@@ -3,6 +3,8 @@ Correctness + timing check for the deliberately unfused 3-kernel CUDA
 RMSNorm baseline, before we profile it against the fused version with
 Nsight Compute.
 """
+import os
+
 import torch
 import torch.nn.functional as F
 from torch.utils.cpp_extension import load
@@ -12,7 +14,7 @@ EPS = 1e-6
 print("Compiling naive CUDA extension...")
 ext = load(
     name="rmsnorm_cuda_naive_ext",
-    sources=["rmsnorm_cuda_naive_kernel.cu"],
+    sources=[os.path.join(os.path.dirname(__file__), "rmsnorm_naive.cu")],
     extra_cuda_cflags=["-O3", "-Xcompiler", "/Zc:preprocessor"],
     verbose=False,
 )

@@ -1,22 +1,26 @@
 """
 RMSNorm as a hand-written CUDA kernel, loaded as a PyTorch C++/CUDA extension
-(rmsnorm_cuda_kernel.cu), checked for correctness, and benchmarked against
+(rmsnorm_fused.cu), checked for correctness, and benchmarked against
 naive PyTorch, PyTorch's native F.rms_norm, and the from-scratch Triton
-version (triton_rmsnorm.py).
+version (../triton/rmsnorm.py).
 """
+
+import os
+import sys
 
 import torch
 import torch.nn.functional as F
 from torch.utils.cpp_extension import load
 
-from triton_rmsnorm import rmsnorm_triton
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "triton"))
+from rmsnorm import rmsnorm_triton
 
 EPS = 1e-6
 
 print("Compiling CUDA extension (first run only -- this can take a minute)...")
 rmsnorm_ext = load(
     name="rmsnorm_cuda_ext",
-    sources=["rmsnorm_cuda_kernel.cu"],
+    sources=[os.path.join(os.path.dirname(__file__), "rmsnorm_fused.cu")],
     extra_cuda_cflags=["-O3", "-Xcompiler", "/Zc:preprocessor"],
     verbose=True,
 )

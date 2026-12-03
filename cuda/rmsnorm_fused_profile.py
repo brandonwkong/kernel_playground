@@ -2,12 +2,14 @@
 Single-shot call to the CUDA RMSNorm kernel, meant to be run under
 Nsight Compute (ncu), not timed here -- ncu does the timing/measurement.
 """
+import os
+
 import torch
 from torch.utils.cpp_extension import load
 
 rmsnorm_ext = load(
     name="rmsnorm_cuda_ext",
-    sources=["rmsnorm_cuda_kernel.cu"],
+    sources=[os.path.join(os.path.dirname(__file__), "rmsnorm_fused.cu")],
     extra_cuda_cflags=["-O3", "-Xcompiler", "/Zc:preprocessor"],
     verbose=False,
 )
