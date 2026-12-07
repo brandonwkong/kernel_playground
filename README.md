@@ -8,7 +8,7 @@ each one benchmarked and checked for correctness.
 Files
 -----
 - `benchmark.py` - times naive vs. native vs. `torch.compile` RMSNorm
-- `triton/softmax_tutorial.py` - official Triton tutorial (warm-up exercise)
+- `triton/softmax_tutorial.py` - Triton tutorial 
 - `triton/rmsnorm.py` - RMSNorm written from scratch in Triton
 - `cuda/rmsnorm_fused.cu` + `rmsnorm_fused_bench.py` + `rmsnorm_fused_profile.py` - fused CUDA kernel
 - `cuda/rmsnorm_naive.cu` + `rmsnorm_naive_bench.py` + `rmsnorm_naive_profile.py` - unfused 3-kernel CUDA baseline, for comparison
